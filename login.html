@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Anchor University Library</title>
+   <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/download (1).png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/download (1).png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/download (1).png">
+  <link rel="manifest" href="site.webmanifest">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .logo-img {
+            max-width: 150px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="text-center mb-4">
+            <a href="index.html" class="btn btn-outline-primary mb-3">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+            <img src="images/aul-logo.png" alt="AUL Logo" class="logo-img">
+            <h2>Library Login</h2>
+        </div>
+        <div class="card">
+            <div class="card-body p-4">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="mb-3">
+                        <label for="matricNumber" class="form-label">Matric Number</label>
+                        <input type="text" class="form-control" id="matricNumber" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="password" required>
+                            <button class="btn btn-outline-secondary" type="button" onclick="togglePassword()">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe">Remember me</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100" style="background-color: #4B0082;">Login</button>
+                    <div class="text-center mt-3">
+                        <a href="#" class="text-decoration-none">Forgot Password?</a>
+                        <p class="mt-2">Don't have an account? <a href="signup.html" class="text-decoration-none">Sign Up</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer class="aul-footer bg-dark text-white pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row row-cols-1 row-cols-md-4 g-4 border-bottom pb-4 mb-4">
+                <div class="col">
+                    <h6 class="fw-bold mb-3">SCHOOLS</h6>
+                    <ul class="list-unstyled">
+                        <li>Postgraduates</li>
+                        <li>Undergraduates</li>
+                        <li>JUPEB</li>
+                        <li>Diploma</li>
+                        <li>Topup</li>
+                        <li>Summer School</li>
+                        <li>IBTC</li>
+                    </ul>
+                </div>
+                <div class="col border-start border-secondary ps-md-4">
+                    <h6 class="fw-bold mb-3">NEW PROGRAMMES</h6>
+                    <ul class="list-unstyled">
+                        <li>Public Health</li>
+                        <li>Nursing</li>
+                        <li>Architecture</li>
+                        <li>Anatomy</li>
+                        <li>Medical Lab</li>
+                    </ul>
+                </div>
+                <div class="col border-start border-secondary ps-md-4">
+                    <h6 class="fw-bold mb-3">QUICK LINKS</h6>
+                    <ul class="list-unstyled">
+                        <li>Vacancies</li>
+                        <li>Student Portal</li>
+                        <li>Helpdesk</li>
+                        <li>Academic Calendar</li>
+                        <li>STUDENT EVALUATION FORM</li>
+                        <li>Network Activation</li>
+                        <li>NYSC Mobilization</li>
+                        <li>School Fees</li>
+                    </ul>
+                </div>
+                <div class="col border-start border-secondary ps-md-4">
+                    <h6 class="fw-bold mb-3">GET IN TOUCH</h6>
+                    <ul class="list-unstyled">
+                        <li>Address: Ayobo road, Ipaja, Lagos.</li>
+                        <li>Phone: +234-906-1223-042</li>
+                        <li>Email: info@aul.edu.ng</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row align-items-center pt-3">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <span class="fw-bold">FOLLOW US ON SOCIAL MEDIA</span>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="https://www.facebook.com/anchoruniversity/" class="text-white me-3 social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/anchoruni?lang=en" class="text-white me-3 social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/channel/UC0af2Z9Xh227I2RzI_BWhRw" class="text-white me-3 social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/anchoruniversity/?hl=en" class="text-white me-3 social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="https://ng.linkedin.com/school/anchor-university-lagos" class="text-white social-icon"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+      </div>
+    </footer>
+    <style>
+               .aul-footer {
+            background: #232323;
+            color: #eee;
+            font-size: 1rem;
+        }
+        .aul-footer h6 {
+            color: white;
+            letter-spacing: 1px;
+        }
+        .aul-footer ul li {
+            margin-bottom: 6px;
+        }
+        .aul-footer .border-secondary {
+            border-color: #444 !important;
+        }
+        .aul-footer .social-icon {
+            font-size: 1.3rem;
+            transition: color 0.2s, background 0.2s;
+            padding: 8px;
+            border-radius: 50%;
+        }
+        .aul-footer .social-icon:hover {
+            color: #232323;
+            background: ;
+        }
+        @media (max-width: 768px) {
+            .aul-footer .row-cols-md-4 > .col {
+                border: none !important;
+                padding-left: 0 !important;
+            }
+        }
+    </style>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const icon = document.querySelector('.fa-eye');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const matricNumber = document.getElementById('matricNumber').value;
+            const password = document.getElementById('password').value;
+            
+            // Here you would typically make an API call to verify credentials
+            // For demonstration, we'll redirect to the student dashboard
+            if (matricNumber && password) {
+                window.location.href = 'dashboard.html';
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

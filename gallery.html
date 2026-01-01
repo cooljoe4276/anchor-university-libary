@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Anchor University Library</title>
+   <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/download (1).png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/download (1).png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/download (1).png">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightbox2@2.11.3/dist/css/lightbox.min.css">
+    <style>
+        .gallery-container {
+            position: relative;
+            padding: 20px 0;
+        }
+        .gallery-item {
+            margin-bottom: 30px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            height: 350px;
+        }
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+        .gallery-item .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(76, 16, 74, 0.9), rgba(76, 16, 74, 0.7));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+            opacity: 0;
+            transition: all 0.4s ease;
+            padding: 25px;
+            text-align: left;
+            color: white;
+        }
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+        .gallery-item .overlay h5 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+            font-weight: 600;
+        }
+        .gallery-item .overlay p {
+            font-size: 1.1rem;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+        .gallery-item:hover .overlay h5,
+        .gallery-item:hover .overlay p {
+            transform: translateY(0);
+        }
+        .filter-btn {
+            border-radius: 30px;
+            padding: 12px 30px;
+            margin: 0 10px 15px;
+            transition: all 0.3s ease;
+            background-color: white;
+            color: #4C104A;
+            border: 2px solid #4C104A;
+            font-weight: 500;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        .filter-btn:hover {
+            background-color: #4C104A;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        .filter-btn.active {
+            background-color: #4C104A;
+            color: white;
+            border-color: #4C104A;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        .gallery-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/library-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+        .gallery-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .gallery-header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+        .loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+        }
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            grid-gap: 15px;
+            grid-auto-rows: 10px;
+        }
+        .masonry-item {
+            grid-row-end: span 40;
+        }
+        .masonry-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        @media (max-width: 768px) {
+            .gallery-item {
+                height: 280px;
+                margin-bottom: 20px;
+            }
+            .gallery-item .overlay h5 {
+                font-size: 1.3rem;
+            }
+            .gallery-item .overlay p {
+                font-size: 1rem;
+            }
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+                margin: 0 5px 10px;
+            }
+            .gallery-header {
+                padding: 80px 0;
+            }
+            .gallery-header h1 {
+                font-size: 2.5rem;
+            }
+            .gallery-header p {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Updated Slideshow Styles */
+        .slideshow-container {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 50px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+        }
+
+        .slide-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .slide-content p {
+            font-size: 1.2rem;
+            margin-bottom: 0;
+        }
+
+        .slide-controls {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 10;
+        }
+
+        .slide-controls button {
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .slide-controls button:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+
+        .slide-nav {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .slide-nav button {
+            background: rgba(255,255,255,0.3);
+            border: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .slide-nav button.active {
+            background: white;
+        }
+
+        .aul-footer {
+            background: #232323;
+            color: #eee;
+            font-size: 1rem;
+        }
+        .aul-footer h6 {
+            color: white;
+            letter-spacing: 1px;
+        }
+        .aul-footer ul li {
+            margin-bottom: 6px;
+        }
+        .aul-footer .border-secondary {
+            border-color: #444 !important;
+        }
+        .aul-footer .social-icon {
+            font-size: 1.3rem;
+            transition: color 0.2s, background 0.2s;
+            padding: 8px;
+            border-radius: 50%;
+        }
+        .aul-footer .social-icon:hover {
+            color: #232323;
+            background: #FFD700;
+        }
+        @media (max-width: 768px) {
+            .aul-footer .row-cols-md-4 > .col {
+                border: none !important;
+                padding-left: 0 !important;
+            }
+        }
+        .carousel-item {
+            height: 600px;
+        }
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+        }
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .carousel-caption h5 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .carousel-caption p {
+            font-size: 1.2rem;
+        }
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+            opacity: 0.8;
+        }
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            opacity: 1;
+        }
+        .carousel-indicators {
+            margin-bottom: 2rem;
+        }
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 8px;
+        }
+        @media (max-width: 768px) {
+            .carousel-item {
+                height: 400px;
+            }
+            .carousel-caption h5 {
+                font-size: 1.5rem;
+            }
+            .carousel-caption p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar py-2">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-phone me-2"></i>+234-906-1223-042
+                <i class="fas fa-envelope ms-3 me-2"></i>library@aul.edu.ng
+            </div>
+            <div>
+                <i class="fas fa-clock me-2"></i>Opening Hours: 9:00 AM - 8:00 PM
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <img src="images/aul-logo.png" alt="Anchor University Logo" height="60" class="me-3 logo-img">
+                <div>
+                    <h1 class="h3 mb-0">Anchor University Library</h1>
+                    <p class="text-muted small mb-0">Knowledge • Innovation • Excellence</p>
+                </div>
+            </div>
+            <nav class="navbar navbar-expand-lg">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="catalog.html">Catalog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="e-resources.html">E-Resources</a></li>
+                        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link btn btn-primary text-white ms-2" href="login.html">Login</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+   <!-- Main Content -->
+<main class="container py-5">
+    <!-- Gallery Filter Buttons -->
+    <div class="text-center mb-4">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="reading">Reading Areas</button>
+        <button class="filter-btn" data-filter="study">Study Rooms</button>
+        <button class="filter-btn" data-filter="digital">Digital Resources</button>
+        <button class="filter-btn" data-filter="events">Events</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-container">
+        <div class="row g-4">
+            <!-- Reading Areas -->
+            <div class="col-md-4 gallery-item" data-category="reading">
+                <a href="images/IMG_0449.JPG" data-lightbox="gallery" data-title="Main Reading Area">
+                    <img src="images/IMG_0464.JPG" alt="Main Reading Area" class="img-fluid" loading="" width="600" height="400">
+                    <div class="overlay">
+                        <h5>Main Reading Area</h5>
+                        <p>Spacious and well-lit reading space</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 gallery-item" data-category="reading">
+                <a href="images/IMG_0426.JPG" data-lightbox="gallery" data-title="Quiet Reading Zone">
+                    <img src="images/IMG_0470.JPG" alt="Quiet Reading Zone" class="img-fluid" loading="" width="600" height="400">
+                    <div class="overlay">
+                        <h5>Quiet Reading Zone</h5>
+                        <p>Perfect for focused study sessions</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 gallery-item" data-category="reading">
+                <a href="images/IMG_0451.JPG" data-lightbox="gallery" data-title="Reading Lounge">
+                    <img src="images/IMG_0450.JPG" alt="Reading Lounge" class="img-fluid" loading="" width="600" height="400">
+                    <div class="overlay">
+                        <h5>Reading Lounge</h5>
+                        <p>Comfortable seating areas</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Study Rooms -->
+            <div class="col-md-4 gallery-item" data-category="study">
+                <a href="images/IMG_0464.JPG" data-lightbox="gallery" data-title="Group Study Room">
+                    <img src="images/IMG_0451.JPG" alt="Group Study Room" class="img-fluid" loading="" width="600" height="400">
+                    <div class="overlay">
+                        <h5>Group Study Room</h5>
+                        <p>Collaborative learning spaces</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 gallery-item" data-category="study">
+                <a href="images/IMG_0441.JPG" data-lightbox="gallery" data-title="Individual Study Carrel">
+                    <img src="images/IMG_0460.JPG" alt="Individual Study Carrel" class="img-fluid" loading="" width="600" height="400">
+                    <div class="overlay">
+                        <h5>Individual Study Carrel</h5>
+                        <p>Private study spaces</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 gallery-item" data-category="study">
+                <a href="images/IMG_0444.JPG" data-lightbox="gallery" data-title="Study Pods">
+                    <img src="images/IMG_0457.JPG" alt="Study Pods" class="img-fluid" loading="" width="600" height="400">
+                    <div class="overlay">
+                        <h5>Study Pods</h5>
+                        <p>Modern study spaces</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Digital Resources -->
+            <div class="col-md-4 gallery-item" data-category="digital">
+                <a href="images/IMG_0438.JPG" data-lightbox="gallery" data-title="Computer Lab">
+                    <img src="images/IMG_0434.JPG" alt="Computer Lab" class="img-fluid" loading="" width="600" height="400">
+                    <div class="overlay">
+                        <h5>Computer Lab</h5>
+                        <p>Access to digital resources</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 gallery-item" data-category="digital">
+                <a href="images/IMG_0439.JPG" data-lightbox="gallery" data-title="Digital Learning Center">
+                    <img src="images/IMG_0435.JPG" alt="Digital Learning Center" class="img-fluid" loading="" width="600" height="400">
+                    <div class="overlay">
+                        <h5>Digital Learning Center</h5>
+                        <p>Modern technology facilities</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 gallery-item" data-category="digital">
+                <a href="images/IMG_0445.JPG" data-lightbox="gallery" data-title="Multimedia Room">
+                    <img src="images/IMG_0438.JPG" alt="Multimedia Room" class="img-fluid" loading="" width="600" height="400">
+                    <div class="overlay">
+                        <h5>Multimedia Room</h5>
+                        <p>Audio-visual resources</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Events -->
+            <div class="col-md-4 gallery-item" data-category="events">
+                <a href="images/IMG_0442.JPG" data-lightbox="gallery" data-title="Library Orientation">
+                    <img src="images/IMG_0407.JPG" alt="Library Orientation" class="img-fluid" loading="" width="600" height="400">
+                    <div class="overlay">
+                        <h5>Library Orientation</h5>
+                        <p>Welcome and introduction events</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 gallery-item" data-category="digital">
+                <a href="images/" data-lightbox="gallery" data-title="">
+                    <img src="images/IMG_0411.JPG" alt="" class="img-fluid" loading="" width="600" height="400">
+                    <div class="overlay">
+                    </div>
+                </a>
+            </div>
+        </div> <!-- 👈 This closes the row.g-4 -->
+    </div>
+</main>
+
+
+    <!-- Footer -->
+    <footer class="aul-footer bg-dark text-white pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row row-cols-1 row-cols-md-4 g-4 border-bottom pb-4 mb-4">
+                <div class="col">
+                    <h6 class="fw-bold mb-3">SCHOOLS</h6>
+                    <ul class="list-unstyled">
+                        <li>Postgraduates</li>
+                        <li>Undergraduates</li>
+                        <li>JUPEB</li>
+                        <li>Diploma</li>
+                        <li>Topup</li>
+                        <li>Summer School</li>
+                        <li>IBTC</li>
+                    </ul>
+                </div>
+                <div class="col border-start border-secondary ps-md-4">
+                    <h6 class="fw-bold mb-3">NEW PROGRAMMES</h6>
+                    <ul class="list-unstyled">
+                        <li>Public Health</li>
+                        <li>Nursing</li>
+                        <li>Architecture</li>
+                        <li>Anatomy</li>
+                        <li>Medical Lab</li>
+                    </ul>
+                </div>
+                <div class="col border-start border-secondary ps-md-4">
+                    <h6 class="fw-bold mb-3">QUICK LINKS</h6>
+                    <ul class="list-unstyled">
+                        <li>Vacancies</li>
+                        <li>Student Portal</li>
+                        <li>Helpdesk</li>
+                        <li>Academic Calendar</li>
+                        <li>STUDENT EVALUATION FORM</li>
+                        <li>Network Activation</li>
+                        <li>NYSC Mobilization</li>
+                        <li>School Fees</li>
+                    </ul>
+                </div>
+                <div class="col border-start border-secondary ps-md-4">
+                    <h6 class="fw-bold mb-3">GET IN TOUCH</h6>
+                    <ul class="list-unstyled">
+                        <li>Address: Ayobo road, Ipaja, Lagos.</li>
+                        <li>Phone: +234-906-1223-042</li>
+                        <li>Email: info@aul.edu.ng</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row align-items-center pt-3">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <span class="fw-bold">FOLLOW US ON SOCIAL MEDIA</span>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="https://www.facebook.com/anchoruniversity/" class="text-white me-3 social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/anchoruni?lang=en" class="text-white me-3 social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/channel/UC0af2Z9Xh227I2RzI_BWhRw" class="text-white me-3 social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/anchoruniversity/?hl=en" class="text-white me-3 social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="https://ng.linkedin.com/school/anchor-university-lagos" class="text-white social-icon"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightbox2@2.11.3/dist/js/lightbox.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    const filter = this.dataset.filter;
+
+                    galleryItems.forEach(item => {
+                        if (filter === 'all') {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            }, 50);
+                        } else {
+                            if (item.dataset.category === filter) {
+                                item.style.display = 'block';
+                                setTimeout(() => {
+                                    item.style.opacity = '1';
+                                    item.style.transform = 'scale(1)';
+                                }, 50);
+                            } else {
+                                item.style.opacity = '0';
+                                item.style.transform = 'scale(0.8)';
+                                setTimeout(() => {
+                                item.style.display = 'none';
+                                }, 300);
+                            }
+                        }
+                    });
+                });
+            });
+
+            // Initialize all items as visible
+            galleryItems.forEach(item => {
+                item.style.opacity = '1';
+                item.style.transform = 'scale(1)';
+            });
+
+            // Lazy loading
+            const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            lazyImages.forEach(img => imageObserver.observe(img));
+        });
+
+        // Lightbox configuration
+        lightbox.option({
+            'resizeDuration': 200,
+            'wrapAround': true,
+            'albumLabel': 'Image %1 of %2'
+        });
+
+        // Enhanced Slideshow functionality
+        const slides = document.querySelectorAll('.slide');
+        const navButtons = document.querySelector('.slide-nav');
+        const prevButton = document.querySelector('.prev-slide');
+        const nextButton = document.querySelector('.next-slide');
+        const currentSlideSpan = document.querySelector('.current-slide');
+        const totalSlidesSpan = document.querySelector('.total-slides');
+        let currentSlide = 0;
+        let slideInterval;
+
+        // Create navigation dots
+        slides.forEach((_, index) => {
+            const dot = document.createElement('button');
+            dot.addEventListener('click', () => goToSlide(index));
+            navButtons.appendChild(dot);
+        });
+
+        // Update total slides count
+        totalSlidesSpan.textContent = slides.length;
+
+        function updateSlideCounter() {
+            currentSlideSpan.textContent = currentSlide + 1;
+        }
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            navButtons.children[currentSlide].classList.remove('active');
+            
+            currentSlide = index;
+            
+            slides[currentSlide].classList.add('active');
+            navButtons.children[currentSlide].classList.add('active');
+            updateSlideCounter();
+        }
+
+        function nextSlide() {
+            goToSlide((currentSlide + 1) % slides.length);
+        }
+
+        function prevSlide() {
+            goToSlide((currentSlide - 1 + slides.length) % slides.length);
+        }
+
+        function startSlideInterval() {
+            stopSlideInterval();
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopSlideInterval() {
+            if (slideInterval) {
+                clearInterval(slideInterval);
+            }
+        }
+
+        // Event Listeners
+        prevButton.addEventListener('click', () => {
+            prevSlide();
+            startSlideInterval();
+        });
+
+        nextButton.addEventListener('click', () => {
+            nextSlide();
+            startSlideInterval();
+        });
+
+        // Pause slideshow on hover
+        document.querySelector('.slideshow-container').addEventListener('mouseenter', stopSlideInterval);
+        document.querySelector('.slideshow-container').addEventListener('mouseleave', startSlideInterval);
+
+        // Initialize
+        goToSlide(0);
+        startSlideInterval();
+    </script>
+</body>
+</html>

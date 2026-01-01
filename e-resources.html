@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Resources - Anchor University Library</title>
+    <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/download (1).png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/download (1).png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/download (1).png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="main-header sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <img src="images/aul-logo.png" alt="Anchor University Logo" height="60" class="me-3 logo-img">
+                <div>
+                    <h1 class="h3 mb-0">Anchor University Library</h1>
+                    <p class="text-muted small mb-0">Knowledge • Innovation • Excellence</p>
+                </div>
+            </div>
+            <nav class="navbar navbar-expand-lg">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="catalog.html">Catalog</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="e-resources.html">E-Resources</a></li>
+                        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link btn btn-primary text-white ms-2" href="login.html">Login</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+        <!-- Search Section -->
+        <section class="search-section mb-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search e-resources...">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Resources -->
+        <section class="featured-resources mb-5">
+            <h2 class="text-center mb-4">Featured Resources</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">IEEE Digital Library</h5>
+                            <p class="card-text">Access to IEEE journals, conference proceedings, and standards.</p>
+                            <a href="#" class="btn btn-primary">Access Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">ScienceDirect</h5>
+                            <p class="card-text">Full-text access to scientific, technical, and medical research.</p>
+                            <a href="#" class="btn btn-primary">Access Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">JSTOR</h5>
+                            <p class="card-text">Digital library of academic journals, books, and primary sources.</p>
+                            <a href="#" class="btn btn-primary">Access Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resource Categories -->
+        <section class="resource-categories">
+            <h2 class="text-center mb-4">Resource Categories</h2>
+            <div class="row g-4">
+                <!-- E-Books -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-book fa-2x text-primary me-3"></i>
+                                <h5 class="card-title mb-0">E-Books</h5>
+                            </div>
+                            <p class="card-text">Access our extensive collection of digital books and textbooks.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Textbooks</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Reference Books</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Academic Publications</li>
+                            </ul>
+                            <a href="#" class="btn btn-outline-primary">Browse E-Books</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Journals -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-newspaper fa-2x text-success me-3"></i>
+                                <h5 class="card-title mb-0">Academic Journals</h5>
+                            </div>
+                            <p class="card-text">Access peer-reviewed journals and research papers.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Peer-reviewed Articles</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Research Papers</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Conference Proceedings</li>
+                            </ul>
+                            <a href="#" class="btn btn-outline-success">View Journals</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Databases -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-database fa-2x text-info me-3"></i>
+                                <h5 class="card-title mb-0">Databases</h5>
+                            </div>
+                            <p class="card-text">Access specialized research databases and collections.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Research Databases</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Citation Databases</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Subject-specific Collections</li>
+                            </ul>
+                            <a href="#" class="btn btn-outline-info">Explore Databases</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Multimedia -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-video fa-2x text-danger me-3"></i>
+                                <h5 class="card-title mb-0">Multimedia Resources</h5>
+                            </div>
+                            <p class="card-text">Access educational videos, lectures, and audio materials.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Video Lectures</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Educational Videos</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Audio Books</li>
+                            </ul>
+                            <a href="#" class="btn btn-outline-danger">View Multimedia</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research Tools -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-tools fa-2x text-warning me-3"></i>
+                                <h5 class="card-title mb-0">Research Tools</h5>
+                            </div>
+                            <p class="card-text">Access tools to enhance your research process.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Citation Tools</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Reference Managers</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Research Assistants</li>
+                            </ul>
+                            <a href="#" class="btn btn-outline-warning">Access Tools</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Open Access -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-unlock fa-2x text-dark me-3"></i>
+                                <h5 class="card-title mb-0">Open Access</h5>
+                            </div>
+                            <p class="card-text">Access free scholarly articles and research papers.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Open Access Journals</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Preprint Archives</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Institutional Repository</li>
+                            </ul>
+                            <a href="#" class="btn btn-outline-dark">Access Resources</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Section -->
+        <section class="help-section mt-5">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3>Need Help?</h3>
+                    <p>Our library staff is here to help you access and use our e-resources effectively.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i>library@aul.edu.ng</li>
+                        <li><i class="fas fa-phone me-2"></i>+234-906-1223-042</li>
+                        <li><i class="fas fa-clock me-2"></i>Mon-Fri: 9:00 AM - 8:00 PM</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h3>Quick Guides</h3>
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="fas fa-file-pdf me-2"></i>How to Access E-Resources
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="fas fa-file-pdf me-2"></i>Citation Guide
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="fas fa-file-pdf me-2"></i>Research Tips
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="aul-footer bg-dark text-white pt-5 pb-3 mt-5">
+        <div class="container-fluid px-5">
+            <div class="row row-cols-1 row-cols-md-4 g-4 border-bottom pb-4 mb-4">
+                <div class="col">
+                    <h6 class="fw-bold mb-3">SCHOOLS</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Postgraduates</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Undergraduates</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">JUPEB</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Diploma</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Topup</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Summer School</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">IBTC</a></li>
+                    </ul>
+                </div>
+                <div class="col border-start border-secondary ps-md-4">
+                    <h6 class="fw-bold mb-3">NEW PROGRAMMES</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Public Health</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Nursing</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Architecture</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Anatomy</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Medical Lab</a></li>
+                    </ul>
+                </div>
+                <div class="col border-start border-secondary ps-md-4">
+                    <h6 class="fw-bold mb-3">QUICK LINKS</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Vacancies</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Student Portal</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Helpdesk</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Academic Calendar</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">STUDENT EVALUATION FORM</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Network Activation</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">NYSC Mobilization</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">School Fees</a></li>
+                    </ul>
+                </div>
+                <div class="col border-start border-secondary ps-md-4">
+                    <h6 class="fw-bold mb-3">GET IN TOUCH</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Ayobo road, Ipaja, Lagos.</li>
+                        <li><i class="fas fa-phone me-2"></i> +234-906-1223-042</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@aul.edu.ng</li>
+                    </ul>
+                    <div class="mt-4">
+                        <h6 class="fw-bold mb-3">FOLLOW US</h6>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/anchoruniversity/" class="text-white me-3 social-icon" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://x.com/anchoruni?lang=en" class="text-white me-3 social-icon" aria-label="Follow us on Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="https://www.youtube.com/channel/UC0af2Z9Xh227I2RzI_BWhRw" class="text-white me-3 social-icon" aria-label="Subscribe to our YouTube channel"><i class="fab fa-youtube"></i></a>
+                            <a href="https://www.instagram.com/anchoruniversity/?hl=en" class="text-white me-3 social-icon" aria-label="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://ng.linkedin.com/school/anchor-university-lagos" class="text-white social-icon" aria-label="Follow us on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row align-items-center pt-3">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <span class="fw-bold">© 2024 Anchor University Library. All rights reserved.</span>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-white text-decoration-none me-3">Terms of Use</a>
+                    <a href="#" class="text-white text-decoration-none">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .list-group-item {
+            transition: all 0.3s ease;
+        }
+        .list-group-item:hover {
+            background-color: #f8f9fa;
+            transform: translateX(5px);
+        }
+        .social-icon {
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .social-icon:hover {
+            color: #232323;
+            background: #FFD700;
+            transform: translateY(-3px);
+        }
+        .aul-footer {
+            background: #232323;
+            color: #eee;
+            font-size: 1rem;
+        }
+        .aul-footer h6 {
+            color: white;
+            letter-spacing: 1px;
+        }
+        .aul-footer ul li {
+            margin-bottom: 6px;
+        }
+        .aul-footer .border-secondary {
+            border-color: #444 !important;
+        }
+        .aul-footer .social-icon:hover {
+            color: #232323;
+            background: #FFD700;
+        }
+        @media (max-width: 768px) {
+            .aul-footer .row-cols-md-4 > .col {
+                border: none !important;
+                padding-left: 0 !important;
+            }
+        }
+    </style>
+
+    <!-- Add Bootstrap JS and its dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
